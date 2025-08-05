@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question Round for Arush</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #fdf0f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .question-box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-width: 500px;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(30px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        .button-group {
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            background-color: #e75480;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #d4416a;
+        }
+    </style>
+</head>
+<body>
+
+<div id="question-container" class="question-box">
+    <p id="question">Arush Deep Gupta, are you willing to take care of Suhani Sharma for the rest of her life?</p>
+    <div class="button-group">
+        <button onclick="handleAnswer('yes')">Yes</button>
+        <button onclick="handleAnswer('no')">No</button>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            question: "Arush Deep Gupta, are you willing to take care of Suhani Sharma for the rest of her life?",
+            options: ["Yes", "No"],
+            responses: {
+                yes: "Good boy!<br><br>Next question:<br>Will you buy her favourite things?",
+                no: "Bs bhi kro kitne besharm bnoge you have to say yes. Ye mere plan m nhi h",
+            },
+            forceYesOnNo: true
+        },
+        {
+            question: "Will you buy her favourite things?",
+            options: ["Yes", "No"],
+            responses: {
+                yes: "🎉 Congratulations! Suhani loves you for this!",
+                no: "Kanjooos 😤 You failed your exam."
+            }
+        }
+    ];
+
+    let currentQuestionIndex = 0;
+
+    function handleAnswer(answer) {
+        const container = document.getElementById("question-container");
+        const q = questions[currentQuestionIndex];
+
+        if (q.forceYesOnNo && answer === 'no') {
+            container.innerHTML = `
+                <p>${q.responses.no}</p>
+                <div class="button-group">
+                    <button onclick="forceYes()">Yes</button>
+                </div>`;
+            return;
+        }
+
+        const responseText = q.responses[answer];
+        currentQuestionIndex++;
+
+        if (currentQuestionIndex < questions.length) {
+            setTimeout(() => {
+                showNextQuestion(responseText);
+            }, 500);
+        } else {
+            container.innerHTML = `<p>${responseText}</p>`;
+        }
+    }
+
+    function forceYes() {
+        const container = document.getElementById("question-container");
+        const responseText = questions[currentQuestionIndex].responses.yes;
+        currentQuestionIndex++;
+
+        if (currentQuestionIndex < questions.length) {
+            setTimeout(() => {
+                showNextQuestion(responseText);
+            }, 500);
+        } else {
+            container.innerHTML = `<p>${responseText}</p>`;
+        }
+    }
+
+    function showNextQuestion(responseText) {
+        const container = document.getElementById("question-container");
+        const next = questions[currentQuestionIndex];
+        let buttons = "";
+        next.options.forEach(opt => {
+            buttons += `<button onclick="handleAnswer('${opt.toLowerCase()}')">${opt}</button>`;
+        });
+
+        container.innerHTML = `
+            <p>${responseText}</p>
+            <br>
+            <p>${next.question}</p>
+            <div class="button-group">
+                ${buttons}
+            </div>`;
+    }
+</script>
+
+</body>
+</html>
